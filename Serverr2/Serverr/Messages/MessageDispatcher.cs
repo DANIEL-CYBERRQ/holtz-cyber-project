@@ -41,6 +41,8 @@ public class MessageDispatcher
 
             case "pair":
                 return _auth.PairDevice(message);
+            case "get_children":
+                return _childService.GetChildren(message);
             default:
                 return new Message
                 {

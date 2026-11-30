@@ -162,17 +162,33 @@ form div.incorrect input{
     letter-spacing: 3px;
     margin-bottom: 8px;
 }
-.dashboard-page {
-    background-color: white;   
-    overflow: auto;
-    display: block;
-    text-align: right;
+.navbar {
+    background-color: var(--base-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 32px;                    /* ← הקטנתי (היה 16px) */
+    border-bottom: 1px solid #e0e0e0;      /* ← קו עדין שמפריד מהדף */
 }
-.navbar{
-     font-size: 28px;
+.nav-brand {
+    font-size: 1.2rem;
     font-weight: 900;
-    color: var(--accent-color);
+    letter-spacing: 2px;
     text-transform: uppercase;
-    letter-spacing: 3px;
-    margin-bottom: 8px;
+    color: var(--accent-color);
+    text-decoration: none;
+}
+.nav-logout {
+    font-family: inherit;          /* ← התיקון! הכפתור יירש את Poppins */
+    font-size: 0.9rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent-color);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+.dashboard-page {
+    background-color: white;
 }

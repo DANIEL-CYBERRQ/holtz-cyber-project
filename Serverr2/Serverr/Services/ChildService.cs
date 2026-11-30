@@ -77,4 +77,24 @@ public class ChildService
             code[i] = chars[_random.Next(chars.Length)];
         return new string(code);
     }
+
+    public Message GetChildren(Message request)
+    {
+        string parentIdText = request.Data.GetValueOrDefault("parentId", "");
+        if (!int.TryParse(parentIdText, out int parentId))
+            return new Message { Type = "error", Data = { ["message"] = "invalid parentId" } };
+
+        using var db = new AppDbContext();
+
+        var children = db.Children
+            .Where(c => c.ParentId == parentId)
+            .Select(c => c.Id + "|" + c.Name + "|" + c.PairId)
+            .ToList();
+
+        return new Message
+        {
+            Type = "ok",
+            Data = { ["children"] = string.Join(";", children) }
+        };
+    }
 }
