@@ -12,11 +12,13 @@ if (greeting){
     greeting.innerText = "Welcome " + (parentName || "")
 }
 
-const logoutBtn = document.getElementById(logout-btn)
-logoutBtn.addEventListener("click", () => {
+const logoutBtn = document.getElementById("logout-btn")
+if (logoutBtn) {
+  logoutBtn.addEventListener("click", () => {
     sessionStorage.clear()
     window.location.href = "login.html"
-})
+  })
+}
 
 })
 

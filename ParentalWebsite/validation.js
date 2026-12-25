@@ -23,7 +23,7 @@ form.addEventListener('submit', (e) => {
 
    // 2. ודא שיש חיבור לשרת
    if (socket.readyState !== WebSocket.OPEN) {
-     error_message.innerText = "אין חיבור לשרת. ודא שהשרת רץ."
+     error_message.innerText = "Error - No connection to server"
      return
    }
 
@@ -48,10 +48,10 @@ socket.addEventListener("message", (e) => {
    if (response.type === "ok") {
      error_message.style.color = "green"
      if (fullname_input) {
-       error_message.innerText = "נרשמת בהצלחה! מעביר לדף התחברות..."
-       setTimeout(() => { window.location.href = "login.html" }, 1500)
+      
+       setTimeout(() => { window.location.href = "welcompage.html" }, 1500)
      } else {
-       error_message.innerText = "התחברת בהצלחה!"
+      
        // בהמשך נעביר לדשבורד: window.location.href = "dashboard.html"
      }
    } else {
